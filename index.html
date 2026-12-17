@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070914">
+  <title>NEBULA — Arcade Survival</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><div><b>NEBULA</b><small>ARCADE SURVIVAL</small></div></div>
+      <div class="top-actions"><span class="status"><i></i> SYSTEM ONLINE</span><button id="soundBtn" class="icon-btn" title="Звук">♫</button></div>
+    </header>
+
+    <section class="game-layout">
+      <aside class="side-panel">
+        <p class="eyebrow">ПИЛОТСКИЙ ПРОФИЛЬ</p>
+        <div class="pilot"><div class="pilot-avatar">✧</div><div><b>STAR PILOT</b><small>Класс: разведчик</small></div></div>
+        <div class="stat"><span>СЧЁТ</span><b id="score">000000</b></div>
+        <div class="stat"><span>РЕКОРД</span><b id="best">000000</b></div>
+        <div class="stat"><span>МОНЕТЫ</span><b id="coins">0 ◈</b></div>
+        <div class="stat"><span>КОМБО</span><b id="combo">x1</b></div>
+        <div class="side-divider"></div>
+        <p class="eyebrow">КОРАБЛЬ</p>
+        <div class="meter-label"><span>КОРПУС</span><b id="hpText">100%</b></div>
+        <div class="meter"><i id="hpBar"></i></div>
+        <div class="meter-label"><span>ЩИТ</span><b id="shieldText">ГОТОВ</b></div>
+        <div class="meter"><i id="shieldBar" class="shield-fill"></i></div>
+        <div class="side-divider"></div>
+        <p class="eyebrow">УПРАВЛЕНИЕ</p>
+        <div class="keys"><span>W A S D</span><small>движение</small></div>
+        <div class="keys"><span>SPACE</span><small>стрельба</small></div>
+        <div class="keys"><span>Q</span><small>рывок</small></div>
+        <div class="keys"><span>E</span><small>замедление</small></div>
+        <div class="keys"><span>B</span><small>бомба</small></div>
+      </aside>
+
+      <section class="arena-wrap">
+        <div class="arena-heading"><div><p class="eyebrow">СЕКТОР 07 / ГЛУБОКИЙ КОСМОС</p><h1>Выживание в туманности</h1></div><div class="wave">ВОЛНА <b id="wave">01</b></div></div>
+        <div class="canvas-frame">
+          <canvas id="game" width="960" height="600" aria-label="Игровое поле"></canvas>
+          <div id="overlay" class="overlay">
+            <div class="overlay-card">
+              <div class="orb-logo">✦</div>
+              <p class="eyebrow">ARCADE SURVIVAL PROTOCOL</p>
+              <h2 id="overlayTitle">ГОТОВ К ВЗЛЁТУ?</h2>
+              <p id="overlayText">Уничтожай астероиды, собирай энергию и продержись как можно дольше.</p>
+              <button id="startBtn" class="primary-btn">НАЧАТЬ ЗАБЕГ <span>→</span></button>
+              <small>WASD / стрелки — движение · SPACE — огонь</small>
+            </div>
+          </div>
+          <div class="boss-hud hidden" id="bossHud"><div class="boss-title">КОЛОСС <span>БИОСИГНАТУРА</span></div><div class="boss-meter"><i id="bossBar"></i></div></div>
+          <div class="toast" id="toast"></div>
+        </div>
+        <div class="arena-footer"><span><i class="live-dot"></i> LIVE SIMULATION</span><span>CANVAS ENGINE <b>v0.1</b></span><span id="runTime">00:00</span></div>
+      </section>
+    </section>
+    <footer class="footer"><span>NEBULA ARCADE // ПРОТОТИП</span><span>СОЗДАНО НА HTML5 CANVAS + JAVASCRIPT</span></footer>
+  </main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
