@@ -1,100 +1,106 @@
-
 <!doctype html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
   <meta name="theme-color" content="#070914">
-  <title>NEBULA — Arcade Survival</title>
+  <title>NEBULA — Deep Space Protocol</title>
   <link rel="stylesheet" href="./style.css">
+  <link rel="icon" href="data:,">
+  <script src="./main.js" defer></script>
 </head>
 <body>
-  <main class="shell">
+  <div class="noise"></div>
+  <main class="app">
     <header class="topbar">
-      <div class="brand">
-        <span class="brand-mark">✦</span>
-        <div><b>NEBULA</b><small>ARCADE SURVIVAL</small></div>
-      </div>
-      <div class="top-actions">
-        <span class="status"><i></i> SYSTEM ONLINE</span>
-        <button id="soundBtn" class="icon-btn" title="Звук">♫</button>
+      <a class="brand" href="#" aria-label="NEBULA home">
+        <span class="brand-icon">✦</span>
+        <span><b>NEBULA</b><small>DEEP SPACE PROTOCOL</small></span>
+      </a>
+      <div class="top-right">
+        <div class="connection"><i></i> СИГНАЛ СТАБИЛЕН</div>
+        <button id="soundBtn" class="sound-btn" aria-label="Включить или выключить звук" title="Звук">♫ <span>ЗВУК</span></button>
       </div>
     </header>
 
-    <section class="game-layout">
-      <aside class="side-panel">
-        <p class="eyebrow">ПИЛОТСКИЙ ПРОФИЛЬ</p>
-        <div class="pilot">
-          <div class="pilot-avatar">✧</div>
-          <div><b>STAR PILOT</b><small>Класс: разведчик</small></div>
+    <section class="layout">
+      <aside class="panel left-panel">
+        <div class="panel-label">ПИЛОТСКИЙ ПРОФИЛЬ</div>
+        <div class="pilot-card">
+          <div class="pilot-emblem">✧</div>
+          <div><strong>UNKNOWN PILOT</strong><small>КЛАСС · PHANTOM</small></div>
+          <span class="rank">R-07</span>
         </div>
-
-        <div class="stat"><span>СЧЁТ</span><b id="score">000000</b></div>
-        <div class="stat"><span>РЕКОРД</span><b id="best">000000</b></div>
-        <div class="stat"><span>МОНЕТЫ</span><b id="coins">0 ◈</b></div>
-        <div class="stat"><span>КОМБО</span><b id="combo">x1</b></div>
-
-        <div class="side-divider"></div>
-        <p class="eyebrow">КОРАБЛЬ</p>
-        <div class="meter-label"><span>КОРПУС</span><b id="hpText">100%</b></div>
-        <div class="meter"><i id="hpBar"></i></div>
-        <div class="meter-label"><span>ЩИТ</span><b id="shieldText">ГОТОВ</b></div>
-        <div class="meter"><i id="shieldBar" class="shield-fill"></i></div>
-
-        <div class="side-divider"></div>
-        <p class="eyebrow">УПРАВЛЕНИЕ</p>
-        <div class="keys"><span>W A S D</span><small>движение</small></div>
-        <div class="keys"><span>SPACE</span><small>стрельба</small></div>
-        <div class="keys"><span>Q</span><small>рывок</small></div>
-        <div class="keys"><span>E</span><small>замедление</small></div>
-        <div class="keys"><span>B</span><small>бомба</small></div>
+        <div class="metric"><span>ТЕКУЩИЙ СЧЁТ</span><strong id="score">000000</strong></div>
+        <div class="metric"><span>ЛУЧШИЙ РЕЗУЛЬТАТ</span><strong id="best">000000</strong></div>
+        <div class="metric"><span>КРЕДИТЫ</span><strong id="coins">0 <em>◈</em></strong></div>
+        <div class="metric"><span>КОМБО</span><strong id="combo">x1.0</strong></div>
+        <div class="panel-separator"></div>
+        <div class="panel-label">СОСТОЯНИЕ КОРАБЛЯ</div>
+        <div class="bar-title"><span>ЦЕЛОСТНОСТЬ</span><b id="hpText">100%</b></div>
+        <div class="bar"><i id="hpBar"></i></div>
+        <div class="bar-title"><span>ЭНЕРГОЩИТ</span><b id="shieldText">АКТИВЕН</b></div>
+        <div class="bar shield"><i id="shieldBar"></i></div>
+        <div class="panel-separator"></div>
+        <div class="panel-label">АРСЕНАЛ</div>
+        <div class="weapon"><span class="weapon-icon">⌁</span><span>ПЛАЗМЕННЫЙ ИЗЛУЧАТЕЛЬ<small>АВТОМАТИЧЕСКАЯ СИСТЕМА</small></span><b>MK-II</b></div>
+        <div class="weapon"><span class="weapon-icon purple">◉</span><span>ФАЗОВЫЙ РЫВОК<small>Q · ПЕРЕЗАРЯДКА</small></span><b id="dashState">READY</b></div>
       </aside>
 
-      <section class="arena-wrap">
-        <div class="arena-heading">
-          <div>
-            <p class="eyebrow">СЕКТОР 07 / ГЛУБОКИЙ КОСМОС</p>
-            <h1>Выживание в туманности</h1>
-          </div>
-          <div class="wave">ВОЛНА <b id="wave">01</b></div>
+      <section class="center">
+        <div class="arena-head">
+          <div><div class="eyebrow">СЕКТОР 07 <span>///</span> НЕИЗВЕСТНАЯ ТУМАННОСТЬ</div><h1>ГРАНИЦА <span>ПУСТОТЫ</span></h1></div>
+          <div class="wave-box"><small>ВОЛНА</small><b id="wave">01</b></div>
         </div>
 
-        <div class="canvas-frame">
-          <canvas id="game" width="960" height="600" aria-label="Игровое поле"></canvas>
+        <div class="game-shell">
+          <canvas id="game" width="1000" height="650"></canvas>
+          <div class="scanlines"></div>
+          <div class="hud-top"><span><i class="live-dot"></i> LIVE FEED</span><span id="time">00:00</span><span>SECTOR 07-A</span></div>
 
           <div id="overlay" class="overlay">
-            <div class="overlay-card">
-              <div class="orb-logo">✦</div>
-              <p class="eyebrow">ARCADE SURVIVAL PROTOCOL</p>
-              <h2 id="overlayTitle">ГОТОВ К ВЗЛЁТУ?</h2>
-              <p id="overlayText">Уничтожай астероиды, собирай энергию и продержись как можно дольше.</p>
-              <button id="startBtn" class="primary-btn">НАЧАТЬ ЗАБЕГ <span>→</span></button>
-              <small>WASD / стрелки — движение · SPACE — огонь</small>
+            <div class="menu-card">
+              <div class="menu-orbit"><div class="menu-core">✦</div></div>
+              <div class="eyebrow centered">INCOMING TRANSMISSION · 07-A</div>
+              <h2 id="overlayTitle">КОСМОС НЕ ПРОЩАЕТ</h2>
+              <p id="overlayText">Туманность поглотила навигационные маяки. Выживи, уничтожай астероиды и не дай сектору погаснуть.</p>
+              <button id="startBtn" class="start-btn">НАЧАТЬ МИССИЮ <span>↗</span></button>
+              <div class="menu-hints"><span><kbd>W A S D</kbd> ДВИЖЕНИЕ</span><span><kbd>SPACE</kbd> ОГОНЬ</span><span><kbd>Q</kbd> РЫВОК</span></div>
             </div>
           </div>
 
-          <div class="boss-hud hidden" id="bossHud">
-            <div class="boss-title">КОЛОСС <span>БИОСИГНАТУРА</span></div>
-            <div class="boss-meter"><i id="bossBar"></i></div>
-          </div>
-          <div class="toast" id="toast"></div>
+          <div id="bossHud" class="boss-hud hidden"><div><b>КОЛОСС</b><span>НЕИЗВЕСТНАЯ ФОРМА ЖИЗНИ</span></div><div class="boss-track"><i id="bossBar"></i></div></div>
+          <div id="toast" class="toast"></div>
+          <div class="corner corner-a"></div><div class="corner corner-b"></div>
         </div>
 
-        <div class="arena-footer">
-          <span><i class="live-dot"></i> LIVE SIMULATION</span>
-          <span>CANVAS ENGINE <b>v0.1</b></span>
-          <span id="runTime">00:00</span>
+        <div class="arena-bottom">
+          <span><i class="live-dot"></i> СИМУЛЯЦИЯ АКТИВНА</span>
+          <span>CANVAS RENDERER <b>v2.0</b></span>
+          <span>FPS <b id="fps">60</b></span>
         </div>
       </section>
+
+      <aside class="panel right-panel">
+        <div class="panel-label">СИСТЕМЫ МИССИИ</div>
+        <div class="mission-card"><div class="mission-icon">⌖</div><div><b>ПРОТОКОЛ ВЫЖИВАНИЯ</b><small>УНИЧТОЖАЙ УГРОЗЫ · СОБИРАЙ РЕСУРСЫ</small></div></div>
+        <div class="objective"><span>ТЕКУЩАЯ ЦЕЛЬ</span><b id="objective">ПЕРЕЖИТЬ ВОЛНУ</b><small>Каждая новая волна опаснее предыдущей.</small></div>
+        <div class="panel-separator"></div>
+        <div class="panel-label">АКТИВНЫЕ МОДУЛИ</div>
+        <div class="module"><span class="module-glyph">◇</span><div><b>ЭНЕРГОЩИТ</b><small>ПОГЛОЩАЕТ УДАРЫ</small></div><span class="module-state">ON</span></div>
+        <div class="module"><span class="module-glyph violet">✣</span><div><b>ИМПУЛЬСНЫЙ РЫВОК</b><small>Q · МГНОВЕННОЕ СМЕЩЕНИЕ</small></div><span class="module-state">Q</span></div>
+        <div class="module"><span class="module-glyph gold">✺</span><div><b>ПЛАЗМЕННАЯ БОМБА</b><small>B · УДЕРЖИВАЙСЯ ОТ ТОЛПЫ</small></div><span class="module-state" id="bombState">1/1</span></div>
+        <div class="panel-separator"></div>
+        <div class="panel-label">УПРАВЛЕНИЕ</div>
+        <div class="control-row"><kbd>W A S D</kbd><span>Перемещение</span></div>
+        <div class="control-row"><kbd>SPACE</kbd><span>Стрельба</span></div>
+        <div class="control-row"><kbd>Q</kbd><span>Фазовый рывок</span></div>
+        <div class="control-row"><kbd>E</kbd><span>Замедление времени</span></div>
+        <div class="control-row"><kbd>B</kbd><span>Плазменная бомба</span></div>
+        <div class="control-row"><kbd>ESC</kbd><span>Пауза</span></div>
+      </aside>
     </section>
-
-    <footer class="footer">
-      <span>NEBULA ARCADE // ПРОТОТИП</span>
-      <span>СОЗДАНО НА HTML5 CANVAS + JAVASCRIPT</span>
-    </footer>
+    <footer><span>NEBULA PROJECT <b>© 2026</b></span><span>BUILT FOR THE LAST PILOT IN THE GALAXY</span><span>NO SIGNAL. NO MERCY.</span></footer>
   </main>
-
-  <!-- ВАЖНО: main.js находится в корне репозитория -->
-  <script type="module" src="./main.js"></script>
 </body>
 </html>
